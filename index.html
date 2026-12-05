@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enciclopédia do Futebol Paulista</title>
+  <style>
+    :root {
+      --bg-dark: #121212;
+      --panel-bg: #1e1e1e;
+      --card-bg: #282828;
+      --border-color: #3f3f46;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --accent-gold: #fbbf24;
+      --accent-gold-bg: rgba(251, 191, 36, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    /* Cabeçalho Principal */
+    header.top-header {
+      background-color: var(--panel-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+      z-index: 10;
+      position: sticky;
+      top: 0;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-flag {
+      height: 32px;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo-text {
+      font-size: 19px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-views {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-view-btn {
+      background: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-view-btn:hover {
+      background: var(--border-color);
+      color: #fff;
+    }
+
+    .nav-view-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--border-color);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger-hover);
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 59px);
+    }
+
+    /* Sidebar de Navegação dos Clubes */
+    .navigation-sidebar {
+      width: 230px;
+      min-width: 210px;
+      background-color: #18181b;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      max-height: calc(100vh - 59px);
+      position: sticky;
+      top: 59px;
+    }
+
+    .division-nav-container {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box-container {
+      width: 100%;
+    }
+
+    .search-input {
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      outline: none;
+      width: 100%;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .division-tabs-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .club-tab {
+      background: var(--panel-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .club-tab:hover {
+      background: var(--card-bg);
+      color: var(--text-main);
+    }
+
+    .club-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .club-tab-add {
+      background: rgba(37, 99, 235, 0.2);
+      color: #60a5fa;
+      border-color: rgba(37, 99, 235, 0.4);
+    }
+
+    .club-tab-add:hover {
+      background: rgba(37, 99, 235, 0.4);
+      color: #fff;
+    }
+
+    .division-clubs-header {
+      padding: 10px 12px 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .division-clubs-container {
+      padding: 8px 12px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .club-summary-card {
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+      height: 58px;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .club-summary-card:hover {
+      border-color: var(--primary);
+      transform: translateX(2px);
+    }
+
+    .club-summary-card.active {
+      background-color: var(--card-bg);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .club-summary-badge {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .club-summary-text {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .club-summary-title {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-main);
+    }
+
+    .club-summary-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .club-summary-score {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.15);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 2px;
+      align-self: flex-start;
+    }
+
+    /* Ocultar Painel do Editor */
+    .panel-hidden .editor-sidebar {
+      display: none;
+    }
+
+    .editor-sidebar {
+      width: 320px;
+      min-width: 280px;
+      background-color: var(--panel-bg);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      max-height: calc(100vh - 59px);
+      position: sticky;
+      top: 59px;
+      overflow-y: auto;
+    }
+
+    .editor-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      background-color: #18181b;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .editor-tab {
+      flex: 1;
+      padding: 10px 2px;
+      text-align: center;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      text-transform: uppercase;
+    }
+
+    .editor-tab.active {
+      color: #60a5fa;
+      border-bottom-color: #60a5fa;
+      background-color: var(--panel-bg);
+    }
+
+    .editor-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-content {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-content.active {
+      display: flex;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-control {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .color-pickers {
+      display: flex;
+      gap: 10px;
+    }
+
+    .color-picker-item {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-picker-item input[type="color"] {
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      cursor: pointer;
+      background: none;
+    }
+
+    /* Controles Manuais da Capa no Painel Lateral */
+    .banner-adjust-box {
+      background-color: #18181b;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .banner-slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .banner-slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .banner-slider-header span:last-child {
+      color: var(--text-main);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .banner-range-input {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .banner-actions-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .banner-actions-row .btn {
+      flex: 1;
+      justify-content: center;
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+
+    /* Dashboard Preview */
+    .dashboard-preview {
+      flex: 1;
+      background-color: #121212;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-width: 0;
+    }
+
+    .preview-card {
+      background-color: #1e1e1e;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      width: 100%;
+      max-width: 1400px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.3s ease;
+    }
+
+    /* Faixa Superior Limpa com Camadas de Capa Desfocada e Tingimento na Paleta */
+    .preview-header {
+      padding: 24px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #006633, #121212);
+      color: #ffffff;
+      transition: background 0.3s ease, color 0.3s ease;
+      min-height: 148px;
+    }
+
+    .banner-bg-photo {
+      position: absolute;
+      inset: -12px;
+      background-size: cover;
+      background-position: 50% 50%;
+      background-repeat: no-repeat;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      transform-origin: center center;
+      transition: opacity 0.25s ease, filter 0.2s ease, transform 0.15s ease, background-position 0.15s ease;
+    }
+
+    .banner-bg-photo.visible {
+      opacity: 0.62;
+    }
+
+    .banner-color-tint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: multiply;
+      transition: background 0.3s ease;
+    }
+
+    .banner-palette-wash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: background 0.3s ease;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge-container {
+      width: 100px;
+      height: 100px;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .badge-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .header-details {
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-details h2 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .foundation-tag {
+      font-size: 13px;
+      opacity: 0.95;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .status-extinct-tag {
+      background: var(--danger);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .fileira-infos {
+      padding: 20px 24px 0 24px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Cards de Informações do Topo */
+    .card-info-padrao {
+      background: linear-gradient(135deg, #006633, #003319);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      min-height: 80px;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-info-padrao.card-score-highlight {
+      background: linear-gradient(135deg, #b45309, #78350f) !important;
+      border-color: rgba(251, 191, 36, 0.4) !important;
+    }
+
+    .card-info-padrao .icone-placeholder {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: rgba(0, 0, 0, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      font-size: 20px;
+    }
+
+    .card-info-padrao .icone-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-info-padrao .info-texto {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-info-padrao .titulo-label {
+      font-size: 11px;
+      opacity: 0.85;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+      font-weight: 600;
+    }
+
+    .card-info-padrao .valor-dado {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+      width: 100%;
+    }
+
+    .preview-body-grid {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(320px, 360px);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1200px) {
+      .fileira-infos {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .fileira-infos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .preview-body-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .fileira-infos {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .info-box {
+      background-color: #262626;
+      border-radius: 8px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      min-width: 0;
+    }
+
+    .info-box h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .competitions-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Pílulas de Competição com Quadrinho de Upload */
+    .comp-badge {
+      background-color: var(--primary);
+      color: white;
+      padding: 5px 12px 5px 6px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .comp-logo-upload-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .comp-logo-upload-box:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-style: solid;
+      border-color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .comp-logo-upload-box.has-logo {
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.92);
+      padding: 2px;
+    }
+
+    .comp-logo-upload-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .comp-logo-placeholder-icon {
+      font-size: 12px;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    .comp-editor-card {
+      background: var(--bg-dark);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comp-editor-thumb {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--panel-bg);
+      border: 1px dashed var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .comp-editor-thumb:hover {
+      border-color: var(--primary);
+    }
+
+    .comp-editor-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .stadium-img-full {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-top: 10px;
+      background-color: #1e1e1e;
+    }
+
+    .titles-info-box {
+      background: linear-gradient(145deg, #262626, #1c1c1c);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .titles-info-box h3 {
+      color: var(--accent-gold) !important;
+      font-size: 14px !important;
+      font-weight: 700;
+    }
+
+    .titles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .title-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-left: 4px solid var(--accent-gold);
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .title-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .trophy-thumbnail {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .title-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .title-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .title-subtext {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .title-badge-years {
+      background-color: var(--accent-gold-bg);
+      color: var(--accent-gold);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .title-input-card {
+      background: var(--bg-dark);
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .title-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .trophy-upload-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trophy-preview-small {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      background: var(--panel-bg);
+      border-radius: 4px;
+      padding: 2px;
+    }
+
+    .historical-photos-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .historical-photo-card {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .historical-photo-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      background: #1e1e1e;
+    }
+
+    .historical-photo-caption {
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-main);
+      line-height: 1.4;
+      background: rgba(0, 0, 0, 0.3);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .empty-tab-msg {
+      padding: 15px;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* Página da Tabela de Pontuação Exclusiva */
+    .points-table-page {
+      flex: 1;
+      padding: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .points-table-page.active {
+      display: flex;
+    }
+
+    .table-header-title {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .table-header-title h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .table-header-title p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .points-category-card {
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .category-title-header {
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-internacionais { color: #60a5fa; border-left: 4px solid #3b82f6; }
+    .category-nacionais { color: #4ade80; border-left: 4px solid #22c55e; }
+    .category-interestaduais { color: #a78bfa; border-left: 4px solid #8b5cf6; }
+    .category-estadual { color: #facc15; border-left: 4px solid #eab308; }
+    .category-base { color: #f472b6; border-left: 4px solid #ec4899; }
+
+    .points-grid-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .points-grid-table th, .points-grid-table td {
+      padding: 10px 18px;
+      text-align: left;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .points-grid-table th {
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background-color: rgba(0,0,0,0.2);
+    }
+
+    .points-grid-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .points-grid-table tr:hover td {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .pts-badge {
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      display: inline-block;
+    }
+
+    .table-obs-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      padding: 16px;
+      color: #fca5a5;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho Principal -->
+  <header class="top-header">
+    <div class="logo-container">
+      <img class="logo-flag" src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Bandeira_do_estado_de_S%C3%A3o_Paulo.svg" alt="Bandeira São Paulo">
+      <span class="logo-text">Enciclopédia do Futebol Paulista</span>
+    </div>
+
+    <!-- Navegação de Páginas Principais -->
+    <div class="nav-views">
+      <button class="nav-view-btn active" id="btnViewDashboard" onclick="switchMainView('dashboard')">
+        📊 Dashboard dos Clubes
+      </button>
+      <button class="nav-view-btn" id="btnViewPointsTable" onclick="switchMainView('pointsTable')">
+        🏆 Tabela de Pontuação
+      </button>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-secondary" id="btnToggleSidebar" onclick="toggleSidebar()">
+        <span id="toggleIcon">◀</span> <span id="toggleText">Ocultar Painel</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Container Principal do Dashboard -->
+  <div class="main-container" id="mainDashboardView">
+
+    <!-- Sidebar Lateral de Navegação -->
+    <aside class="navigation-sidebar">
+      <div class="division-nav-container">
+        <div class="search-box-container">
+          <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar clube..." oninput="filterClubs()">
+        </div>
+        <div class="division-tabs-group" id="divisionNav"></div>
+      </div>
+      <div class="division-clubs-header" id="divisionTitleHeader">Clubes:</div>
+      <div class="division-clubs-container" id="divisionClubsContainer"></div>
+    </aside>
+
+    <!-- Sidebar do Editor -->
+    <div class="editor-sidebar">
+      <div class="editor-tabs">
+        <button class="editor-tab active" onclick="switchTab('tabGeneral', this)">Geral</button>
+        <button class="editor-tab" onclick="switchTab('tabEstadio', this)">Estádio/Mascote</button>
+        <button class="editor-tab" onclick="switchTab('tabGestao', this)">Gestão/Material</button>
+        <button class="editor-tab" onclick="switchTab('tabTitulos', this)">Títulos/Pontos</button>
+        <button class="editor-tab" onclick="switchTab('tabHistorico', this)">Fotos Históricas</button>
+        <button class="editor-tab" onclick="switchTab('tabHistoria', this)">História</button>
+      </div>
+
+      <div class="editor-content">
+        <!-- Aba 1: Geral -->
+        <div id="tabGeneral" class="tab-content active">
+          <div class="form-group">
+            <label>Nome do Clube</label>
+            <input type="text" id="inputName" class="form-control" oninput="updateDashboard()">
+          </div>
+
+          <div class="form-group">
+            <label>Divisão / Status Atual</label>
+            <select id="inputDivision" class="form-control" onchange="updateClubDivision(this.value)">
+              <option value="A1">Série A1</option>
+              <option value="A2">Série A2</option>
+              <option value="A3">Série A3</option>
+              <option value="A4">Série A4</option>
+              <option value="B">Série B (quinta divisão)</option>
+              <option value="Inativo">Inativo</option>
+              <option value="Extinto">Extinto</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Data de Fundação</label>
+            <input type="text" id="inputFoundation" class="form-control" placeholder="ex: 17 de Setembro de 1911" oninput="updateDashboard()">
+          </div>
+
+          <div class="form-group">
+            <label>Nome do Município</label>
+            <input type="text" id="inputCityName" class="form-control" placeholder="ex: São Paulo" oninput="updateDashboard()">
+          </div>
+
+          <div class="form-group">
+            <label>Bandeira / Brasão do Município</label>
+            <input type="text" id="inputCityFlagUrl" class="form-control" placeholder="Cole a URL da Imagem" oninput="updateDashboard()">
+            <input type="file" id="fileCityFlag" accept="image/*" style="display:none" onchange="handleDirectUpload(event, 'inputCityFlagUrl')">
+            <button class="btn btn-secondary" style="margin-top:4px;" onclick="triggerFileInput('fileCityFlag')">📁 Upload da Bandeira</button>
+          </div>
+
+          <div class="form-group" style="flex-direction: row; align-items: center; gap: 10px;">
+            <input type="checkbox" id="inputIsExtinct" onchange="toggleExtinctStatus(this.checked)">
+            <label for="inputIsExtinct" style="cursor:pointer; text-transform:none;">Marcar como Clube Extinto</label>
+          </div>
+
+          <div class="form-group" id="extinctDetailsGroup" style="display: none;">
+            <label>Ano de Extinção / Licenciamento</label>
+            <input type="text" id="inputExtinctYear" class="form-control" placeholder="ex: 1998" oninput="updateDashboard()">
+          </div>
+
+          <div class="form-group">
+            <label>Cores Principais do Clube</label>
+            <div class="color-pickers">
+              <div class="color-picker-item">
+                <input type="color" id="inputPrimaryColor" value="#006633" oninput="updateDashboard()">
+                <span style="font-size: 12px;">Principal</span>
+              </div>
+              <div class="color-picker-item">
+                <input type="color" id="inputSecondaryColor" value="#ffffff" oninput="updateDashboard()">
+                <span style="font-size: 12px;">Secundária</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Escudo do Clube</label>
+            <input type="text" id="inputBadgeUrl" class="form-control" placeholder="Cole a URL da Imagem" oninput="updateDashboard()">
+            <input type="file" id="fileBadge" accept="image/*" style="display:none" onchange="handleDirectUpload(event, 'inputBadgeUrl')">
+            <button class="btn btn-secondary" style="margin-top:4px;" onclick="triggerFileInput('fileBadge')">📁 Upload do Computador</button>
+          </div>
+
+          <!-- Capa da Faixa do Escudo (Ajuste Exclusivo pelo Painel Lateral) -->
+          <div class="form-group">
+            <label>Imagem de Fundo da Faixa (Capa)</label>
+            <input type="text" id="inputBannerBgUrl" class="form-control" placeholder="Cole a URL da Imagem ou faça upload" oninput="updateDashboard()">
+            <input type="file" id="fileBannerBg" accept="image/*" style="display:none" onchange="handleDirectUpload(event, 'inputBannerBgUrl')">
+            <button class="btn btn-secondary" style="margin-top:4px;" onclick="triggerFileInput('fileBannerBg')">🖼️ Upload da Capa da Faixa</button>
+
+            <div class="banner-adjust-box">
+              <div class="banner-slider-row">
+                <div class="banner-slider-header">
+                  <span>Posição Horizontal (X)</span>
+                  <span id="editorBannerXVal">50%</span>
+                </div>
+                <input type="range" id="inputBannerBgX" class="banner-range-input" min="0" max="100" step="1" value="50" oninput="syncBannerAdjustFromInput('bannerBgX', this.value)">
+              </div>
+
+              <div class="banner-slider-row">
+                <div class="banner-slider-header">
+                  <span>Posição Vertical (Y)</span>
+                  <span id="editorBannerYVal">50%</span>
+                </div>
+                <input type="range" id="inputBannerBgY" class="banner-range-input" min="0" max="100" step="1" value="50" oninput="syncBannerAdjustFromInput('bannerBgY', this.value)">
+              </div>
+
+              <div class="banner-slider-row">
+                <div class="banner-slider-header">
+                  <span>Zoom / Escala</span>
+                  <span id="editorBannerScaleVal">102%</span>
+                </div>
+                <input type="range" id="inputBannerBgScale" class="banner-range-input" min="100" max="200" step="1" value="102" oninput="syncBannerAdjustFromInput('bannerBgScale', this.value)">
+              </div>
+
+              <div class="banner-slider-row">
+                <div class="banner-slider-header">
+                  <span>Desfoque Suave</span>
+                  <span id="editorBannerBlurVal">0.9px</span>
+                </div>
+                <input type="range" id="inputBannerBgBlur" class="banner-range-input" min="0" max="4" step="0.1" value="0.9" oninput="syncBannerAdjustFromInput('bannerBgBlur', this.value)">
+              </div>
+
+              <div class="banner-actions-row">
+                <button type="button" class="btn btn-secondary" onclick="resetBannerAdjust()">↺ Redefinir</button>
+                <button type="button" class="btn btn-danger" onclick="clearBannerBg()">✕ Limpar Capa</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" id="competitionsFormGroup">
+            <label>Competições em Disputa / Status</label>
+            <div id="competitionsContainer"></div>
+            <button class="btn btn-secondary" onclick="addCompetitionRow()" style="margin-top: 5px;">+ Adicionar Competição / Status</button>
+          </div>
+        </div>
+
+        <!-- Aba 2: Estádio e Mascote -->
+        <div id="tabEstadio" class="tab-content">
+          <div class="form-group">
+            <label>Nome do Estádio</label>
+            <input type="text" id="inputStadiumName" class="form-control" placeholder="ex: Estádio Brinco de Ouro" oninput="updateDashboard()">
+          </div>
+
+          <div class="form-group">
+            <label>Capacidade do Estádio</label>
+            <input type="text" id="inputStadiumCap" class="form-control" placeholder="ex: 29.130 espectadores" oninput="updateDashboard()">
+          </div>
+
+          <div class="form-group">
+            <label>Foto do Estádio</label>
+            <input type="text" id="inputStadiumUrl" class="form-control" placeholder="Cole a URL da Imagem" oninput="updateDashboard()">
+            <input type="file" id="fileStadium" accept="image/*" style="display:none" onchange="handleDirectUpload(event, 'inputStadiumUrl')">
+            <button class="btn btn-secondary" style="margin-top:4px;" onclick="triggerFileInput('fileStadium')">📁 Upload do Estádio</button>
+          </div>
+
+          <hr style="border-color: var(--border-color);">
+
+          <div class="form-group">
+            <label>Nome do Mascote</label>
+            <input type="text" id="inputMascotName" class="form-control" placeholder="ex: Moleque Travesso" oninput="updateDashboard()">
+          </div>
+
+          <div class="form-group">
+            <label>Imagem do Mascote</label>
+            <input type="text" id="inputMascotUrl" class="form-control" placeholder="Cole a URL da Imagem" oninput="updateDashboard()">
+            <input type="file" id="fileMascot" accept="image/*" style="display:none" onchange="handleDirectUpload(event, 'inputMascotUrl')">
+            <button class="btn btn-secondary" style="margin-top:4px;" onclick="triggerFileInput('fileMascot')">📁 Upload do Mascote</button>
+          </div>
+        </div>
+
+        <!-- Aba 3: Gestão & Patrocinador -->
+        <div id="tabGestao" class="tab-content">
+          <div class="form-group">
+            <label>Nome do Presidente / Gestor</label>
+            <input type="text" id="inputPresidentName" class="form-control" placeholder="ex: João da Silva" oninput="updateDashboard()">
+          </div>
+
+          <div class="form-group">
+            <label>Foto do Presidente</label>
+            <input type="text" id="inputPresidentUrl" class="form-control" placeholder="Cole a URL da Imagem" oninput="updateDashboard()">
+            <input type="file" id="filePresident" accept="image/*" style="display:none" onchange="handleDirectUpload(event, 'inputPresidentUrl')">
+            <button class="btn btn-secondary" style="margin-top:4px;" onclick="triggerFileInput('filePresident')">📁 Upload Foto do Presidente</button>
+          </div>
+
+          <hr style="border-color: var(--border-color);">
+
+          <div class="form-group">
+            <label>Fornecedor de Material Esportivo / Patrocinador</label>
+            <input type="text" id="inputSponsorName" class="form-control" placeholder="ex: Penalty, Kappa, Umbro" oninput="updateDashboard()">
+          </div>
+
+          <div class="form-group">
+            <label>Logo do Patrocinador / Marca Esportiva</label>
+            <input type="text" id="inputSponsorUrl" class="form-control" placeholder="Cole a URL da Imagem" oninput="updateDashboard()">
+            <input type="file" id="fileSponsor" accept="image/*" style="display:none" onchange="handleDirectUpload(event, 'inputSponsorUrl')">
+            <button class="btn btn-secondary" style="margin-top:4px;" onclick="triggerFileInput('fileSponsor')">📁 Upload Logo Material/Sponsor</button>
+          </div>
+        </div>
+
+        <!-- Aba 4: Títulos e Pontuação -->
+        <div id="tabTitulos" class="tab-content">
+          <div class="form-group" style="background: rgba(251, 191, 36, 0.08); padding: 10px; border-radius: 6px; border: 1px solid rgba(251, 191, 36, 0.2);">
+            <label style="color: var(--accent-gold);">Pontuação do Clube (Ranking)</label>
+            <input type="number" id="inputScore" class="form-control" placeholder="ex: 150" oninput="updateDashboard()" style="font-weight: bold; color: var(--accent-gold);">
+            <span style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">Utilize a Tabela de Pontuação para calcular a pontuação exata do clube.</span>
+          </div>
+
+          <hr style="border-color: var(--border-color);">
+
+          <div class="form-group">
+            <label>Galeria de Títulos & Conquistas</label>
+            <div id="titlesFormContainer"></div>
+            <button class="btn btn-secondary" onclick="addTitleRow()" style="margin-top: 5px;">+ Adicionar Título</button>
+          </div>
+        </div>
+
+        <!-- Aba 5: Fotos Históricas -->
+        <div id="tabHistorico" class="tab-content">
+          <div class="form-group">
+            <label>Galeria de Fotos do Time Histórico</label>
+            <div id="historicalPhotosFormContainer"></div>
+            <button class="btn btn-secondary" onclick="addHistoricalPhotoRow()" style="margin-top: 5px;">+ Adicionar Foto Histórica</button>
+          </div>
+        </div>
+
+        <!-- Aba 6: História -->
+        <div id="tabHistoria" class="tab-content">
+          <div class="form-group">
+            <label>Resumo Histórico do Clube</label>
+            <textarea id="inputHistory" class="form-control" style="height: 250px;" oninput="updateDashboard()"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Área de Visualização do Dashboard -->
+    <div class="dashboard-preview">
+      <div class="preview-card" id="previewCard">
+        
+        <!-- Header do Clube -->
+        <div class="preview-header" id="previewHeader">
+          <div class="banner-bg-photo" id="viewBannerBgPhoto"></div>
+          <div class="banner-color-tint" id="viewBannerColorTint"></div>
+          <div class="banner-palette-wash" id="viewBannerPaletteWash"></div>
+
+          <div class="header-left">
+            <div class="badge-container">
+              <img id="viewBadge" src="" alt="Escudo">
+            </div>
+            <div class="header-details">
+              <h2 id="viewName">Nome do Clube</h2>
+              <div class="foundation-tag" id="viewFoundation">
+                <span>Fundado em: --</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fileira de Infos Básicas (5 Cards) -->
+        <div class="fileira-infos">
+          
+          <!-- Card 1: Mascote -->
+          <div class="card-info-padrao">
+            <div class="icone-placeholder">
+              <img id="viewMascotImg" src="" alt="Mascote">
+            </div>
+            <div class="info-texto">
+              <span class="titulo-label">Mascote</span>
+              <span class="valor-dado" id="viewMascotName">Mascote</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Município -->
+          <div class="card-info-padrao">
+            <div class="icone-placeholder">
+              <img id="viewCityFlagImg" src="" alt="Bandeira do Município">
+            </div>
+            <div class="info-texto">
+              <span class="titulo-label">Município</span>
+              <span class="valor-dado" id="viewCityName">Município</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Presidente -->
+          <div class="card-info-padrao">
+            <div class="icone-placeholder">
+              <img id="viewPresidentImg" src="" alt="Presidente">
+            </div>
+            <div class="info-texto">
+              <span class="titulo-label">Presidente</span>
+              <span class="valor-dado" id="viewPresidentName">Presidente</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Material / Patrocínio -->
+          <div class="card-info-padrao">
+            <div class="icone-placeholder">
+              <img id="viewSponsorImg" src="" alt="Patrocinador">
+            </div>
+            <div class="info-texto">
+              <span class="titulo-label">Material / Patrocínio</span>
+              <span class="valor-dado" id="viewSponsorName">Marca/Patrocínio</span>
+            </div>
+          </div>
+
+          <!-- Card 5: Pontuação / Ranking -->
+          <div class="card-info-padrao card-score-highlight">
+            <div class="icone-placeholder">
+              ⭐
+            </div>
+            <div class="info-texto">
+              <span class="titulo-label" style="color: #fde68a;">Pontuação Total</span>
+              <span class="valor-dado" id="viewScoreValue" style="color: #ffffff;">0 pts</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Conteúdo do Dashboard em 2 Colunas -->
+        <div class="preview-body-grid">
+          
+          <!-- Coluna 1 -->
+          <div class="grid-col">
+            <div class="info-box">
+              <h3 id="sectionCompTitle">🏆 Competições em Disputa</h3>
+              <div class="competitions-list" id="viewCompetitions"></div>
+              <div id="viewExtinctBox" style="display:none; font-size: 13px; color: #fca5a5;"></div>
+            </div>
+
+            <div class="info-box">
+              <h3>🏟️ Estádio</h3>
+              <strong id="viewStadiumName" style="font-size: 15px; display:block;">Estádio</strong>
+              <span id="viewStadiumCap" style="font-size: 12px; color: var(--text-muted); display:block;">Capacidade: --</span>
+              <img id="viewStadiumImg" class="stadium-img-full" src="" alt="Estádio">
+            </div>
+
+            <div class="info-box titles-info-box">
+              <h3>
+                <span>🏆 Títulos & Conquistas Em Destaque</span>
+              </h3>
+              <div class="titles-list" id="viewTitles"></div>
+            </div>
+
+            <div class="info-box">
+              <h3>📜 Resumo Histórico</h3>
+              <p id="viewHistory" style="font-size: 13px; line-height: 1.6; color: var(--text-main); white-space: pre-line;"></p>
+            </div>
+          </div>
+
+          <!-- Coluna 2 -->
+          <div class="grid-col">
+            <div class="info-box" style="height: 100%;">
+              <h3>📷 Esquadrões Históricos</h3>
+              <div class="historical-photos-list" id="viewHistoricalPhotos"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Página Exclusiva: Tabela de Pontuação -->
+  <div class="points-table-page" id="mainPointsTableView">
+    <div class="table-header-title">
+      <h1>🏆 Tabela de Pontuação do Ranking Paulista</h1>
+      <p>Critérios de pontuação oficial baseados nas conquistas e vices-campeonatos das equipes do estado.</p>
+    </div>
+
+    <!-- Categoria: Internacionais -->
+    <div class="points-category-card">
+      <div class="category-title-header category-internacionais">
+        <span>🌎 COMPETIÇÕES INTERNACIONAIS</span>
+      </div>
+      <table class="points-grid-table">
+        <thead>
+          <tr>
+            <th>Competição / Conquista</th>
+            <th style="width: 120px; text-align: right;">Pontos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Mundial de Clubes</td><td style="text-align: right;"><span class="pts-badge">50 pts</span></td></tr>
+          <tr><td>2° Lugar Mundial de Clubes</td><td style="text-align: right;"><span class="pts-badge">10 pts</span></td></tr>
+          <tr><td>Copa Intercontinental</td><td style="text-align: right;"><span class="pts-badge">40 pts</span></td></tr>
+          <tr><td>2° Copa Intercontinental</td><td style="text-align: right;"><span class="pts-badge">8 pts</span></td></tr>
+          <tr><td>Copa Rio Internacional</td><td style="text-align: right;"><span class="pts-badge">15 pts</span></td></tr>
+          <tr><td>Recopa Intercontinental</td><td style="text-align: right;"><span class="pts-badge">10 pts</span></td></tr>
+          <tr><td>Copa Libertadores</td><td style="text-align: right;"><span class="pts-badge">30 pts</span></td></tr>
+          <tr><td>2° Lugar Copa Libertadores</td><td style="text-align: right;"><span class="pts-badge">8 pts</span></td></tr>
+          <tr><td>Copa Sul-Americana</td><td style="text-align: right;"><span class="pts-badge">15 pts</span></td></tr>
+          <tr><td>2° Lugar Copa Sul-Americana</td><td style="text-align: right;"><span class="pts-badge">4 pts</span></td></tr>
+          <tr><td>Copa Mercosul</td><td style="text-align: right;"><span class="pts-badge">10 pts</span></td></tr>
+          <tr><td>2° Lugar Copa Mercosul</td><td style="text-align: right;"><span class="pts-badge">2 pts</span></td></tr>
+          <tr><td>Copa Conmebol</td><td style="text-align: right;"><span class="pts-badge">10 pts</span></td></tr>
+          <tr><td>2° Lugar Copa Conmebol</td><td style="text-align: right;"><span class="pts-badge">2 pts</span></td></tr>
+          <tr><td>Supercopa Libertadores</td><td style="text-align: right;"><span class="pts-badge">10 pts</span></td></tr>
+          <tr><td>2° Lugar Supercopa Libertadores</td><td style="text-align: right;"><span class="pts-badge">1 pt</span></td></tr>
+          <tr><td>Recopa Sul-Americana</td><td style="text-align: right;"><span class="pts-badge">4 pts</span></td></tr>
+          <tr><td>Copa Master da Conmebol</td><td style="text-align: right;"><span class="pts-badge">4 pts</span></td></tr>
+          <tr><td>Fita Azul Internacional</td><td style="text-align: right;"><span class="pts-badge">2 pts</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Categoria: Nacionais -->
+    <div class="points-category-card">
+      <div class="category-title-header category-nacionais">
+        <span>🇧🇷 COMPETIÇÕES NACIONAIS</span>
+      </div>
+      <table class="points-grid-table">
+        <thead>
+          <tr>
+            <th>Competição / Conquista</th>
+            <th style="width: 120px; text-align: right;">Pontos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Brasileiro Série A</td><td style="text-align: right;"><span class="pts-badge">25 pts</span></td></tr>
+          <tr><td>2° Lugar Brasileiro Série A</td><td style="text-align: right;"><span class="pts-badge">5 pts</span></td></tr>
+          <tr><td>Copa do Brasil</td><td style="text-align: right;"><span class="pts-badge">20 pts</span></td></tr>
+          <tr><td>2° Lugar Copa do Brasil</td><td style="text-align: right;"><span class="pts-badge">3 pts</span></td></tr>
+          <tr><td>Copa dos Campeões</td><td style="text-align: right;"><span class="pts-badge">8 pts</span></td></tr>
+          <tr><td>Supercopa Rei</td><td style="text-align: right;"><span class="pts-badge">6 pts</span></td></tr>
+          <tr><td>Brasileiro Série B</td><td style="text-align: right;"><span class="pts-badge">8 pts</span></td></tr>
+          <tr><td>2° Lugar Brasileiro Série B</td><td style="text-align: right;"><span class="pts-badge">1 pt</span></td></tr>
+          <tr><td>Brasileiro Série C</td><td style="text-align: right;"><span class="pts-badge">6 pts</span></td></tr>
+          <tr><td>2° Lugar Brasileiro Série C</td><td style="text-align: right;"><span class="pts-badge">1 pt</span></td></tr>
+          <tr><td>Brasileiro Série D</td><td style="text-align: right;"><span class="pts-badge">4 pts</span></td></tr>
+          <tr><td>2° Lugar Brasileiro Série D</td><td style="text-align: right;"><span class="pts-badge">1 pt</span></td></tr>
+          <tr><td>Campeonato Brasileiro de Campeões</td><td style="text-align: right;"><span class="pts-badge">5 pts</span></td></tr>
+          <tr><td>Seletiva da CBD</td><td style="text-align: right;"><span class="pts-badge">2 pts</span></td></tr>
+          <tr><td>Torneio Paralelo da Taça de Prata</td><td style="text-align: right;"><span class="pts-badge">2 pts</span></td></tr>
+          <tr><td>Torneio dos Campeões da CBD</td><td style="text-align: right;"><span class="pts-badge">2 pts</span></td></tr>
+          <tr><td>2° Lugar Torneio dos Campeões da CBD</td><td style="text-align: right;"><span class="pts-badge">1 pt</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Categoria: Interestaduais -->
+    <div class="points-category-card">
+      <div class="category-title-header category-interestaduais">
+        <span>🤝 COMPETIÇÕES INTERESTADUAIS</span>
+      </div>
+      <table class="points-grid-table">
+        <thead>
+          <tr>
+            <th>Competição / Conquista</th>
+            <th style="width: 120px; text-align: right;">Pontos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Torneio Rio-São Paulo</td><td style="text-align: right;"><span class="pts-badge">5 pts</span></td></tr>
+          <tr><td>Taça dos Campeões Estaduais RJ x SP</td><td style="text-align: right;"><span class="pts-badge">2 pts</span></td></tr>
+          <tr><td>Taça Salutaris</td><td style="text-align: right;"><span class="pts-badge">2 pts</span></td></tr>
+          <tr><td>Taça Ioduran</td><td style="text-align: right;"><span class="pts-badge">2 pts</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Categoria: Estaduais -->
+    <div class="points-category-card">
+      <div class="category-title-header category-estadual">
+        <span>🏆 COMPETIÇÕES ESTADUAIS</span>
+      </div>
+      <table class="points-grid-table">
+        <thead>
+          <tr>
+            <th>Competição / Conquista</th>
+            <th style="width: 120px; text-align: right;">Pontos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Paulista A1</td><td style="text-align: right;"><span class="pts-badge">6 pts</span></td></tr>
+          <tr><td>2° Lugar Paulista A1</td><td style="text-align: right;"><span class="pts-badge">1 pt</span></td></tr>
+          <tr><td>Copa Paulista</td><td style="text-align: right;"><span class="pts-badge">4 pts</span></td></tr>
+          <tr><td>Paulista A2</td><td style="text-align: right;"><span class="pts-badge">4 pts</span></td></tr>
+          <tr><td>Paulista A3</td><td style="text-align: right;"><span class="pts-badge">3 pts</span></td></tr>
+          <tr><td>Paulista A4</td><td style="text-align: right;"><span class="pts-badge">2 pts</span></td></tr>
+          <tr><td>Paulista B</td><td style="text-align: right;"><span class="pts-badge">1 pt</span></td></tr>
+          <tr><td>Paulista B2</td><td style="text-align: right;"><span class="pts-badge">1 pt</span></td></tr>
+          <tr><td>Paulista B3</td><td style="text-align: right;"><span class="pts-badge">1 pt</span></td></tr>
+          <tr><td>Copa Bandeirantes</td><td style="text-align: right;"><span class="pts-badge">2 pts</span></td></tr>
+          <tr><td>Troféu do Interior</td><td style="text-align: right;"><span class="pts-badge">1 pt</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Categoria: Base -->
+    <div class="points-category-card">
+      <div class="category-title-header category-base">
+        <span>🌱 CATEGORIAS DE BASE</span>
+      </div>
+      <table class="points-grid-table">
+        <thead>
+          <tr>
+            <th>Competição / Conquista</th>
+            <th style="width: 120px; text-align: right;">Pontos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Copa São Paulo de Futebol Júnior (Copinha)</td><td style="text-align: right;"><span class="pts-badge">1 pt</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Observação Importante -->
+    <div class="table-obs-box">
+      <strong>📌 Observação importante:</strong> Campanhas de destaque em divisões de acesso, torneios amadores e demais competições de base não contabilizam pontos adicionais no ranking.
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyA9win2VfK0OOnTAA6KC1KQ5KvKNQQhRtc",
+      authDomain: "futebol-paulista-5aca1.firebaseapp.com",
+      databaseURL: "https://futebol-paulista-5aca1-default-rtdb.firebaseio.com",
+      projectId: "futebol-paulista-5aca1",
+      storageBucket: "futebol-paulista-5aca1.firebasestorage.app",
+      messagingSenderId: "49294814910",
+      appId: "1:49294814910:web:e0409c76840a4d2ccf38ef",
+      measurementId: "G-P6Q80NEXR8"
+    };
+
+    let dbRef = null;
+    try {
+      const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+      dbRef = app.database().ref('clubes_paulistas');
+    } catch (err) {
+      console.error("Erro ao inicializar Firebase:", err);
+    }
+
+    const divisions = [
+      { id: 'A1', label: 'Série A1' },
+      { id: 'A2', label: 'Série A2' },
+      { id: 'A3', label: 'Série A3' },
+      { id: 'A4', label: 'Série A4' },
+      { id: 'B', label: 'Série B (5ª Div)' },
+      { id: 'Inativo', label: 'Inativo' },
+      { id: 'Extinto', label: 'Extinto' }
+    ];
+
+    let clubs = [];
+    let activeDivisionId = 'A1';
+    let activeClubId = null;
+    let isPanelVisible = true;
+    let saveDebounceTimer = null;
+    let searchQuery = '';
+    let hasRemoteData = false;
+
+    const defaultBadgeSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.5'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>";
+    const defaultStadiumSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='1.5' style='background:%231e1e1e;'><path d='M3 21h18M3 10h18M5 6h14M4 10v11M20 10v11M8 10v11M12 10v11M16 10v11'/></svg>";
+    const defaultMascotSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='1.5' style='background:%231e1e1e;'><circle cx='12' cy='8' r='5'/><path d='M20 21a8 8 0 0 0-16 0'/></svg>";
+    const defaultFlagSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='1.5' style='background:%231e1e1e;'><path d='M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z'/><line x1='4' y1='22' x2='4' y2='15'/></svg>";
+    const defaultPersonSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='1.5' style='background:%231e1e1e;'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>";
+    const defaultSponsorSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='1.5' style='background:%231e1e1e;'><path d='M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z'/></svg>";
+    const defaultTeamPhotoSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='1.5' style='background:%231e1e1e;'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='m21 15-5-5L5 21'/></svg>";
+    const defaultTrophySvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='2'><path d='M6 9H4.5a2.5 2.5 0 0 1 0-5H6'/><path d='M18 9h1.5a2.5 2.5 0 0 0 0-5H18'/><path d='M4 22h16'/><path d='M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22'/><path d='M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22'/><path d='M18 2H6v7a6 6 0 0 0 12 0V2z'/></svg>";
+
+    // Helper para normalizar formato das competições (retrocompatível com strings antigas)
+    function normalizeCompetitions(comps) {
+      if (!comps) return [];
+      const list = Array.isArray(comps) ? comps : Object.values(comps);
+      return list.map(item => {
+        if (typeof item === 'string') {
+          return { name: item, logoUrl: '' };
+        }
+        return {
+          name: item && item.name ? String(item.name) : '',
+          logoUrl: item && item.logoUrl ? String(item.logoUrl) : ''
+        };
+      });
+    }
+
+    // Normaliza um registro de clube vindo do Firebase preservando todos os campos existentes
+    function normalizeClubRecord(rawClub, fallbackKey) {
+      if (!rawClub || typeof rawClub !== 'object') return null;
+      const safeId = rawClub.id !== undefined && rawClub.id !== null && String(rawClub.id).trim() !== ''
+        ? rawClub.id
+        : fallbackKey;
+
+      const validDivisions = ['A1', 'A2', 'A3', 'A4', 'B', 'Inativo', 'Extinto'];
+      let div = rawClub.division;
+      if (!validDivisions.includes(div)) {
+        div = rawClub.isExtinct ? 'Extinto' : 'A1';
+      }
+
+      const posX = rawClub.bannerPosX !== undefined && rawClub.bannerPosX !== null && !isNaN(Number(rawClub.bannerPosX))
+        ? Number(rawClub.bannerPosX)
+        : 50;
+      const posY = rawClub.bannerPosY !== undefined && rawClub.bannerPosY !== null && !isNaN(Number(rawClub.bannerPosY))
+        ? Number(rawClub.bannerPosY)
+        : 50;
+      const zoom = rawClub.bannerZoom !== undefined && rawClub.bannerZoom !== null && !isNaN(Number(rawClub.bannerZoom))
+        ? Number(rawClub.bannerZoom)
+        : 102;
+      const blur = rawClub.bannerBlur !== undefined && rawClub.bannerBlur !== null && !isNaN(Number(rawClub.bannerBlur))
+        ? Number(rawClub.bannerBlur)
+        : 0.9;
+
+      const titlesArray = Array.isArray(rawClub.titles)
+        ? rawClub.titles
+        : (rawClub.titles && typeof rawClub.titles === 'object' ? Object.values(rawClub.titles) : []);
+
+      const photosArray = Array.isArray(rawClub.historicalPhotos)
+        ? rawClub.historicalPhotos
+        : (rawClub.historicalPhotos && typeof rawClub.historicalPhotos === 'object' ? Object.values(rawClub.historicalPhotos) : []);
+
+      return {
+        ...rawClub,
+        id: safeId,
+        rtdbKey: String(fallbackKey),
+        name: rawClub.name || 'Clube Sem Nome',
+        division: div,
+        foundation: rawClub.foundation || '',
+        cityName: rawClub.cityName || '',
+        cityFlagUrl: rawClub.cityFlagUrl || '',
+        isExtinct: Boolean(rawClub.isExtinct || div === 'Extinto'),
+        extinctYear: rawClub.extinctYear || '',
+        extinctLogoUrl: rawClub.extinctLogoUrl || '',
+        score: rawClub.score !== undefined && rawClub.score !== null ? String(rawClub.score) : '0',
+        primaryColor: rawClub.primaryColor || '#006633',
+        secondaryColor: rawClub.secondaryColor || '#ffffff',
+        badgeUrl: rawClub.badgeUrl || '',
+        bannerBgUrl: rawClub.bannerBgUrl || '',
+        bannerPosX: posX,
+        bannerPosY: posY,
+        bannerZoom: zoom,
+        bannerBlur: blur,
+        competitions: normalizeCompetitions(rawClub.competitions),
+        stadiumName: rawClub.stadiumName || '',
+        stadiumCap: rawClub.stadiumCap || '',
+        stadiumUrl: rawClub.stadiumUrl || '',
+        mascotName: rawClub.mascotName || '',
+        mascotUrl: rawClub.mascotUrl || '',
+        presidentName: rawClub.presidentName || '',
+        presidentUrl: rawClub.presidentUrl || '',
+        sponsorName: rawClub.sponsorName || '',
+        sponsorUrl: rawClub.sponsorUrl || '',
+        history: rawClub.history || '',
+        titles: titlesArray,
+        historicalPhotos: photosArray
+      };
+    }
+
+    function applySnapshotClubs(snapshotVal, isInitialLoad) {
+      const parsedClubs = [];
+      if (snapshotVal && typeof snapshotVal === 'object') {
+        if (Array.isArray(snapshotVal)) {
+          snapshotVal.forEach((item, idx) => {
+            const norm = normalizeClubRecord(item, String(idx));
+            if (norm) parsedClubs.push(norm);
+          });
+        } else {
+          Object.keys(snapshotVal).forEach(key => {
+            const norm = normalizeClubRecord(snapshotVal[key], key);
+            if (norm) parsedClubs.push(norm);
+          });
+        }
+      }
+
+      if (parsedClubs.length > 0) {
+        hasRemoteData = true;
+        const previousSelectedId = activeClubId;
+        clubs = parsedClubs;
+
+        renderDivisionTabs();
+        renderDivisionClubs();
+
+        const stillExists = clubs.some(c => String(c.id) === String(previousSelectedId));
+        if (stillExists) {
+          activeClubId = previousSelectedId;
+          loadClubData(activeClubId);
+        } else if (isInitialLoad || !activeClubId) {
+          const inCurrentDiv = clubs.filter(c => c.division === activeDivisionId);
+          if (inCurrentDiv.length > 0) {
+            selectClub(inCurrentDiv[0].id);
+          } else {
+            activeDivisionId = clubs[0].division;
+            renderDivisionTabs();
+            renderDivisionClubs();
+            selectClub(clubs[0].id);
+          }
+        }
+      } else if (isInitialLoad && !hasRemoteData) {
+        // Caso o banco esteja vazio ou inacessível, carrega clube inicial em memória sem sobrescrever nada
+        addNewClub(false);
+      }
+    }
+
+    window.onload = function() {
+      if (!dbRef) {
+        addNewClub(false);
+        return;
+      }
+
+      dbRef.once('value').then((snapshot) => {
+        applySnapshotClubs(snapshot.val(), true);
+
+        // Escuta atualizações em tempo real preservando todos os dados do Firebase
+        dbRef.on('value', (liveSnap) => {
+          applySnapshotClubs(liveSnap.val(), false);
+        });
+      }).catch((err) => {
+        console.error("Erro ao ler dados do Firebase:", err);
+        addNewClub(false);
+      });
+    };
+
+    function switchMainView(viewName) {
+      const dashboardView = document.getElementById('mainDashboardView');
+      const pointsTableView = document.getElementById('mainPointsTableView');
+      const btnDashboard = document.getElementById('btnViewDashboard');
+      const btnPointsTable = document.getElementById('btnViewPointsTable');
+      const btnToggleSidebar = document.getElementById('btnToggleSidebar');
+
+      if (viewName === 'pointsTable') {
+        dashboardView.style.display = 'none';
+        pointsTableView.classList.add('active');
+        btnDashboard.classList.remove('active');
+        btnPointsTable.classList.add('active');
+        btnToggleSidebar.style.display = 'none';
+      } else {
+        dashboardView.style.display = 'flex';
+        pointsTableView.classList.remove('active');
+        btnDashboard.classList.add('active');
+        btnPointsTable.classList.remove('active');
+        btnToggleSidebar.style.display = 'inline-flex';
+      }
+    }
+
+    function saveToFirebase(club) {
+      if (!club || !dbRef) return;
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(() => {
+        const targetKey = club.rtdbKey || String(club.id);
+        const dataToSave = { ...club };
+        delete dataToSave.rtdbKey;
+        dbRef.child(targetKey).set(dataToSave).catch((err) => {
+          console.error("Erro ao salvar no Firebase:", err);
+        });
+      }, 300);
+    }
+
+    function toggleSidebar() {
+      const container = document.getElementById('mainDashboardView');
+      const icon = document.getElementById('toggleIcon');
+      const text = document.getElementById('toggleText');
+      
+      isPanelVisible = !isPanelVisible;
+      if (isPanelVisible) {
+        container.classList.remove('panel-hidden');
+        icon.innerText = '◀';
+        text.innerText = 'Ocultar Painel';
+      } else {
+        container.classList.add('panel-hidden');
+        icon.innerText = '▶';
+        text.innerText = 'Mostrar Painel de Edição';
+      }
+    }
+
+    function triggerFileInput(inputId) {
+      document.getElementById(inputId).click();
+    }
+
+    function handleDirectUpload(event, targetUrlInputId) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById(targetUrlInputId).value = e.target.result;
+          updateDashboard();
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function renderDivisionTabs() {
+      const nav = document.getElementById('divisionNav');
+      nav.innerHTML = '';
+      divisions.forEach(div => {
+        const btn = document.createElement('button');
+        btn.className = `club-tab ${div.id === activeDivisionId && !searchQuery ? 'active' : ''}`;
+        btn.innerText = div.label;
+        btn.onclick = () => selectDivision(div.id);
+        nav.appendChild(btn);
+      });
+
+      const addBtn = document.createElement('button');
+      addBtn.className = 'club-tab club-tab-add';
+      addBtn.innerText = '+ Novo Clube';
+      addBtn.onclick = () => addNewClub(true);
+      nav.appendChild(addBtn);
+    }
+
+    function selectDivision(divId) {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      activeDivisionId = divId;
+      renderDivisionTabs();
+      renderDivisionClubs();
+      
+      const filtered = getFilteredClubs();
+      if (filtered.length > 0) {
+        selectClub(filtered[0].id);
+      } else {
+        activeClubId = null;
+        clearDashboardView();
+      }
+    }
+
+    function filterClubs() {
+      searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+      renderDivisionTabs();
+      renderDivisionClubs();
+
+      const filtered = getFilteredClubs();
+      if (filtered.length > 0) {
+        if (!filtered.some(c => String(c.id) === String(activeClubId))) {
+          selectClub(filtered[0].id);
+        }
+      } else {
+        activeClubId = null;
+        clearDashboardView();
+      }
+    }
+
+    function getFilteredClubs() {
+      let filtered = [];
+      if (searchQuery) {
+        filtered = clubs.filter(c => (c.name || '').toLowerCase().includes(searchQuery));
+      } else {
+        filtered = clubs.filter(c => c.division === activeDivisionId);
+      }
+      
+      return filtered.sort((a, b) => {
+        const scoreA = Number(a.score) || 0;
+        const scoreB = Number(b.score) || 0;
+
+        if (scoreB !== scoreA) {
+          return scoreB - scoreA;
+        }
+
+        const nameA = (a.name || '').toLowerCase();
+        const nameB = (b.name || '').toLowerCase();
+        return nameA.localeCompare(nameB, 'pt-BR');
+      });
+    }
+
+    function renderDivisionClubs() {
+      const container = document.getElementById('divisionClubsContainer');
+      const currentDivLabel = divisions.find(d => d.id === activeDivisionId)?.label || activeDivisionId;
+      
+      document.getElementById('divisionTitleHeader').innerText = searchQuery 
+        ? `Resultados da busca ("${searchQuery}"):` 
+        : `Clubes na ${currentDivLabel}:`;
+      
+      container.innerHTML = '';
+      const filtered = getFilteredClubs();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-tab-msg">Nenhum clube encontrado.</div>`;
+        return;
+      }
+
+      filtered.forEach(club => {
+        const card = document.createElement('div');
+        card.className = `club-summary-card ${String(club.id) === String(activeClubId) ? 'active' : ''}`;
+        card.onclick = () => selectClub(club.id);
+        
+        const clubScore = Number(club.score) || 0;
+
+        card.innerHTML = `
+          <img class="club-summary-badge" src="${club.badgeUrl || defaultBadgeSvg}" alt="Escudo">
+          <div class="club-summary-text">
+            <strong class="club-summary-title">${club.name || 'Sem nome'}</strong>
+            <span class="club-summary-sub">${club.foundation || 'Fundação N/I'}</span>
+            <span class="club-summary-score">${clubScore} pts</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectClub(id) {
+      activeClubId = id;
+      renderDivisionClubs();
+      loadClubData(id);
+    }
+
+    function findActiveClub() {
+      return clubs.find(c => String(c.id) === String(activeClubId));
+    }
+
+    function addNewClub(persistToFirebase = true) {
+      const newId = Date.now();
+      const defaultComps = activeDivisionId === 'Extinto' 
+        ? [] 
+        : activeDivisionId === 'Inativo' 
+          ? [{ name: 'Licenciado', logoUrl: '' }] 
+          : [{ name: `Série ${activeDivisionId}`, logoUrl: '' }];
+
+      const newClub = {
+        id: newId,
+        rtdbKey: String(newId),
+        name: "Novo Clube FC",
+        division: activeDivisionId,
+        foundation: "01 de Janeiro de 2026",
+        cityName: "São Paulo",
+        cityFlagUrl: "",
+        isExtinct: activeDivisionId === 'Extinto',
+        extinctYear: "",
+        extinctLogoUrl: "",
+        score: "0",
+        primaryColor: "#006633",
+        secondaryColor: "#ffffff",
+        badgeUrl: "",
+        bannerBgUrl: "",
+        bannerPosX: 50,
+        bannerPosY: 50,
+        bannerZoom: 102,
+        bannerBlur: 0.9,
+        competitions: defaultComps,
+        stadiumName: "Estádio Municipal",
+        stadiumCap: "10.000 espectadores",
+        stadiumUrl: "",
+        mascotName: "Mascote",
+        mascotUrl: "",
+        presidentName: "Presidente",
+        presidentUrl: "",
+        sponsorName: "Patrocinador",
+        sponsorUrl: "",
+        history: "Insira aqui o resumo histórico do clube.",
+        titles: [{ name: "Paulista Série A2", count: "3", year: "1973, 1991 e 1994", trophyImg: "" }],
+        historicalPhotos: [
+          { caption: "Time campeão histórico.", imgUrl: "" }
+        ]
+      };
+
+      clubs.push(newClub);
+      if (persistToFirebase) {
+        saveToFirebase(newClub);
+      }
+      renderDivisionTabs();
+      selectClub(newId);
+    }
+
+    function updateClubDivision(newDivision) {
+      const club = findActiveClub();
+      if (club) {
+        club.division = newDivision;
+        club.isExtinct = newDivision === 'Extinto';
+        
+        activeDivisionId = newDivision;
+        renderDivisionTabs();
+        renderDivisionClubs();
+        loadClubData(club.id);
+        saveToFirebase(club);
+      }
+    }
+
+    function applyBannerControlsUI(club) {
+      const xVal = Number(club.bannerPosX !== undefined ? club.bannerPosX : 50);
+      const yVal = Number(club.bannerPosY !== undefined ? club.bannerPosY : 50);
+      const zoomVal = Number(club.bannerZoom !== undefined ? club.bannerZoom : 102);
+      const blurVal = Number(club.bannerBlur !== undefined ? club.bannerBlur : 0.9);
+
+      const xInput = document.getElementById('inputBannerBgX');
+      const yInput = document.getElementById('inputBannerBgY');
+      const zInput = document.getElementById('inputBannerBgScale');
+      const bInput = document.getElementById('inputBannerBgBlur');
+
+      if (xInput) xInput.value = xVal;
+      if (yInput) yInput.value = yVal;
+      if (zInput) zInput.value = zoomVal;
+      if (bInput) bInput.value = blurVal;
+
+      const xLbl = document.getElementById('editorBannerXVal');
+      const yLbl = document.getElementById('editorBannerYVal');
+      const zLbl = document.getElementById('editorBannerScaleVal');
+      const bLbl = document.getElementById('editorBannerBlurVal');
+
+      if (xLbl) xLbl.innerText = `${Math.round(xVal)}%`;
+      if (yLbl) yLbl.innerText = `${Math.round(yVal)}%`;
+      if (zLbl) zLbl.innerText = `${Math.round(zoomVal)}%`;
+      if (bLbl) bLbl.innerText = `${blurVal.toFixed(1)}px`;
+    }
+
+    function syncBannerAdjustFromInput(prop, val) {
+      const club = findActiveClub();
+      if (!club) return;
+
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+
+      if (prop === 'bannerBgX') {
+        club.bannerPosX = Math.max(0, Math.min(100, num));
+      } else if (prop === 'bannerBgY') {
+        club.bannerPosY = Math.max(0, Math.min(100, num));
+      } else if (prop === 'bannerBgScale') {
+        club.bannerZoom = Math.max(100, Math.min(200, num));
+      } else if (prop === 'bannerBgBlur') {
+        club.bannerBlur = Math.max(0, Math.min(4, num));
+      }
+
+      applyBannerControlsUI(club);
+      updateDashboardUI(club);
+      saveToFirebase(club);
+    }
+
+    function resetBannerAdjust() {
+      const club = findActiveClub();
+      if (!club) return;
+
+      club.bannerPosX = 50;
+      club.bannerPosY = 50;
+      club.bannerZoom = 102;
+      club.bannerBlur = 0.9;
+
+      applyBannerControlsUI(club);
+      updateDashboardUI(club);
+      saveToFirebase(club);
+    }
+
+    function clearBannerBg() {
+      const club = findActiveClub();
+      if (!club) return;
+
+      club.bannerBgUrl = '';
+      club.bannerPosX = 50;
+      club.bannerPosY = 50;
+      club.bannerZoom = 102;
+      club.bannerBlur = 0.9;
+
+      const urlInput = document.getElementById('inputBannerBgUrl');
+      if (urlInput) urlInput.value = '';
+
+      applyBannerControlsUI(club);
+      updateDashboardUI(club);
+      saveToFirebase(club);
+    }
+
+    function loadClubData(id) {
+      const club = clubs.find(c => String(c.id) === String(id));
+      if (!club) return;
+
+      club.competitions = normalizeCompetitions(club.competitions);
+
+      document.getElementById('inputName').value = club.name || '';
+      document.getElementById('inputDivision').value = club.division || 'A1';
+      document.getElementById('inputFoundation').value = club.foundation || '';
+      document.getElementById('inputCityName').value = club.cityName || '';
+      document.getElementById('inputCityFlagUrl').value = club.cityFlagUrl || '';
+
+      document.getElementById('inputIsExtinct').checked = club.isExtinct || false;
+      document.getElementById('inputExtinctYear').value = club.extinctYear || '';
+      document.getElementById('inputScore').value = club.score || '0';
+
+      document.getElementById('inputPrimaryColor').value = club.primaryColor || '#006633';
+      document.getElementById('inputSecondaryColor').value = club.secondaryColor || '#ffffff';
+      document.getElementById('inputBadgeUrl').value = club.badgeUrl || '';
+      document.getElementById('inputBannerBgUrl').value = club.bannerBgUrl || '';
+
+      applyBannerControlsUI(club);
+
+      document.getElementById('inputStadiumName').value = club.stadiumName || '';
+      document.getElementById('inputStadiumCap').value = club.stadiumCap || '';
+      document.getElementById('inputStadiumUrl').value = club.stadiumUrl || '';
+
+      document.getElementById('inputMascotName').value = club.mascotName || '';
+      document.getElementById('inputMascotUrl').value = club.mascotUrl || '';
+
+      document.getElementById('inputPresidentName').value = club.presidentName || '';
+      document.getElementById('inputPresidentUrl').value = club.presidentUrl || '';
+      document.getElementById('inputSponsorName').value = club.sponsorName || '';
+      document.getElementById('inputSponsorUrl').value = club.sponsorUrl || '';
+
+      document.getElementById('inputHistory').value = club.history || '';
+
+      toggleExtinctStatus(club.isExtinct || false, false);
+      renderCompetitionsForm(club.competitions);
+      renderTitlesForm(club.titles || []);
+      renderHistoricalPhotosForm(club.historicalPhotos || []);
+      updateDashboardUI(club);
+    }
+
+    function clearDashboardView() {
+      document.getElementById('viewName').innerText = "Selecione ou adicione um clube";
+      document.getElementById('viewFoundation').innerHTML = "<span>--</span>";
+      document.getElementById('viewBadge').src = defaultBadgeSvg;
+      const bgPhoto = document.getElementById('viewBannerBgPhoto');
+      if (bgPhoto) {
+        bgPhoto.style.backgroundImage = '';
+        bgPhoto.classList.remove('visible');
+      }
+      document.getElementById('viewCityName').innerText = "--";
+      document.getElementById('viewCityFlagImg').src = defaultFlagSvg;
+      document.getElementById('viewScoreValue').innerText = "0 pts";
+      document.getElementById('viewCompetitions').innerHTML = "";
+      document.getElementById('viewTitles').innerHTML = "";
+      document.getElementById('viewHistoricalPhotos').innerHTML = "";
+      document.getElementById('viewHistory').innerText = "";
+    }
+
+    function toggleExtinctStatus(isExtinct, shouldUpdate = true) {
+      const extinctDetails = document.getElementById('extinctDetailsGroup');
+      const compGroup = document.getElementById('competitionsFormGroup');
+      extinctDetails.style.display = isExtinct ? 'block' : 'none';
+      compGroup.style.display = isExtinct ? 'none' : 'block';
+      if (shouldUpdate) {
+        updateDashboard();
+      }
+    }
+
+    /* Gerenciamento de Competições + Upload de Logos */
+    function renderCompetitionsForm(competitions) {
+      const container = document.getElementById('competitionsContainer');
+      container.innerHTML = '';
+      const normalized = normalizeCompetitions(competitions);
+
+      normalized.forEach((comp, index) => {
+        const row = document.createElement('div');
+        row.className = 'comp-editor-card';
+        row.innerHTML = `
+          <div class="comp-editor-thumb" title="Clique para enviar logo da competição" onclick="triggerFileInput('fileCompEditor_${index}')">
+            ${comp.logoUrl 
+              ? `<img src="${comp.logoUrl}" alt="Logo">` 
+              : `<span style="font-size:14px;">📷</span>`}
+          </div>
+          <input type="file" id="fileCompEditor_${index}" accept="image/*" style="display:none" onchange="handleCompetitionLogoUpload(event, ${index})">
+          <input type="text" class="form-control" style="flex:1;" placeholder="Competição ou Status (ex: Licenciado)" value="${comp.name}" oninput="updateCompetitionData(${index}, this.value)">
+          <button class="btn btn-danger" style="padding: 6px 10px;" onclick="removeCompetitionRow(${index})">X</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function handleCompetitionLogoUpload(event, index) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const club = findActiveClub();
+          if (club) {
+            club.competitions = normalizeCompetitions(club.competitions);
+            club.competitions[index].logoUrl = e.target.result;
+            renderCompetitionsForm(club.competitions);
+            updateDashboard();
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function handleExtinctLogoUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const club = findActiveClub();
+          if (club) {
+            club.extinctLogoUrl = e.target.result;
+            updateDashboard();
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function addCompetitionRow() {
+      const club = findActiveClub();
+      if (!club) return;
+      club.competitions = normalizeCompetitions(club.competitions);
+      club.competitions.push({ name: "", logoUrl: "" });
+      renderCompetitionsForm(club.competitions);
+      updateDashboard();
+    }
+
+    function removeCompetitionRow(index) {
+      const club = findActiveClub();
+      if (!club) return;
+      club.competitions = normalizeCompetitions(club.competitions);
+      club.competitions.splice(index, 1);
+      renderCompetitionsForm(club.competitions);
+      updateDashboard();
+    }
+
+    function updateCompetitionData(index, value) {
+      const club = findActiveClub();
+      if (club) {
+        club.competitions = normalizeCompetitions(club.competitions);
+        club.competitions[index].name = value;
+        updateDashboard();
+      }
+    }
+
+    function renderTitlesForm(titles) {
+      const container = document.getElementById('titlesFormContainer');
+      container.innerHTML = '';
+      titles.forEach((t, index) => {
+        const card = document.createElement('div');
+        card.className = 'title-input-card';
+        card.innerHTML = `
+          <div class="title-input-row">
+            <input type="text" class="form-control" placeholder="Nome da Competição" value="${t.name || ''}" oninput="updateTitleData(${index}, 'name', this.value)">
+            <input type="text" class="form-control" placeholder="Qtd" value="${t.count || ''}" style="width: 60px;" oninput="updateTitleData(${index}, 'count', this.value)">
+            <button class="btn btn-danger" onclick="removeTitleRow(${index})">X</button>
+          </div>
+          <div class="title-input-row">
+            <input type="text" class="form-control" placeholder="Anos das Conquistas (ex: 1973, 1991)" value="${t.year || ''}" oninput="updateTitleData(${index}, 'year', this.value)">
+          </div>
+          <div class="trophy-upload-box">
+            <img class="trophy-preview-small" src="${t.trophyImg || defaultTrophySvg}" alt="Troféu">
+            <input type="file" class="form-control" accept="image/*" style="font-size: 11px; padding: 4px;" onchange="handleTrophyUpload(event, ${index})">
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function handleTrophyUpload(event, index) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const club = findActiveClub();
+          if (club) {
+            club.titles[index].trophyImg = e.target.result;
+            renderTitlesForm(club.titles);
+            updateDashboard();
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function addTitleRow() {
+      const club = findActiveClub();
+      if (!club) return;
+      if (!club.titles) club.titles = [];
+      club.titles.push({ name: "", count: "", year: "", trophyImg: "" });
+      renderTitlesForm(club.titles);
+      updateDashboard();
+    }
+
+    function removeTitleRow(index) {
+      const club = findActiveClub();
+      if (!club) return;
+      club.titles.splice(index, 1);
+      renderTitlesForm(club.titles);
+      updateDashboard();
+    }
+
+    function updateTitleData(index, key, value) {
+      const club = findActiveClub();
+      if (club) {
+        club.titles[index][key] = value;
+        updateDashboard();
+      }
+    }
+
+    function renderHistoricalPhotosForm(photos) {
+      const container = document.getElementById('historicalPhotosFormContainer');
+      container.innerHTML = '';
+      photos.forEach((p, index) => {
+        const card = document.createElement('div');
+        card.className = 'title-input-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label style="font-size:11px; color:var(--text-muted);">Foto Histórica #${index + 1}</label>
+            <button class="btn btn-danger" style="padding: 2px 8px; font-size:11px;" onclick="removeHistoricalPhotoRow(${index})">Remover</button>
+          </div>
+          <textarea class="form-control" placeholder="Legenda do Esquadrão" oninput="updateHistoricalPhotoData(${index}, 'caption', this.value)">${p.caption || ''}</textarea>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="text" class="form-control" placeholder="URL da foto" value="${p.imgUrl || ''}" oninput="updateHistoricalPhotoData(${index}, 'imgUrl', this.value)">
+            <input type="file" id="filePhoto_${index}" accept="image/*" style="display:none" onchange="handleHistoricalPhotoUpload(event, ${index})">
+            <button class="btn btn-secondary" onclick="triggerFileInput('filePhoto_${index}')">📁 Upload</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function handleHistoricalPhotoUpload(event, index) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const club = findActiveClub();
+          if (club) {
+            club.historicalPhotos[index].imgUrl = e.target.result;
+            renderHistoricalPhotosForm(club.historicalPhotos);
+            updateDashboard();
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function addHistoricalPhotoRow() {
+      const club = findActiveClub();
+      if (!club) return;
+      if (!club.historicalPhotos) club.historicalPhotos = [];
+      club.historicalPhotos.push({ caption: "", imgUrl: "" });
+      renderHistoricalPhotosForm(club.historicalPhotos);
+      updateDashboard();
+    }
+
+    function removeHistoricalPhotoRow(index) {
+      const club = findActiveClub();
+      if (!club) return;
+      club.historicalPhotos.splice(index, 1);
+      renderHistoricalPhotosForm(club.historicalPhotos);
+      updateDashboard();
+    }
+
+    function updateHistoricalPhotoData(index, key, value) {
+      const club = findActiveClub();
+      if (club) {
+        club.historicalPhotos[index][key] = value;
+        updateDashboard();
+      }
+    }
+
+    function switchTab(tabId, el) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.editor-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      el.classList.add('active');
+    }
+
+    function updateDashboard() {
+      const club = findActiveClub();
+      if (!club) return;
+
+      club.name = document.getElementById('inputName').value;
+      club.foundation = document.getElementById('inputFoundation').value;
+      club.cityName = document.getElementById('inputCityName').value;
+      club.cityFlagUrl = document.getElementById('inputCityFlagUrl').value;
+
+      club.isExtinct = document.getElementById('inputIsExtinct').checked;
+      club.extinctYear = document.getElementById('inputExtinctYear').value;
+      club.score = document.getElementById('inputScore').value || '0';
+
+      club.primaryColor = document.getElementById('inputPrimaryColor').value;
+      club.secondaryColor = document.getElementById('inputSecondaryColor').value;
+      club.badgeUrl = document.getElementById('inputBadgeUrl').value;
+      club.bannerBgUrl = document.getElementById('inputBannerBgUrl').value;
+
+      club.stadiumName = document.getElementById('inputStadiumName').value;
+      club.stadiumCap = document.getElementById('inputStadiumCap').value;
+      club.stadiumUrl = document.getElementById('inputStadiumUrl').value;
+
+      club.mascotName = document.getElementById('inputMascotName').value;
+      club.mascotUrl = document.getElementById('inputMascotUrl').value;
+
+      club.presidentName = document.getElementById('inputPresidentName').value;
+      club.presidentUrl = document.getElementById('inputPresidentUrl').value;
+      club.sponsorName = document.getElementById('inputSponsorName').value;
+      club.sponsorUrl = document.getElementById('inputSponsorUrl').value;
+
+      club.history = document.getElementById('inputHistory').value;
+
+      updateDashboardUI(club);
+      renderDivisionClubs();
+      saveToFirebase(club);
+    }
+
+    function adjustColorBrightness(hex, percent) {
+      let num = parseInt((hex || '#006633').replace('#',''), 16);
+      if (isNaN(num)) num = 0x006633;
+      let amt = Math.round(2.55 * percent),
+          R = (num >> 16) + amt,
+          G = (num >> 8 & 0x00FF) + amt,
+          B = (num & 0x0000FF) + amt;
+      return '#' + (0x1000000 + (R<255?R<0?0:R:255)*0x10000 + (G<255?G<0?0:G:255)*0x100 + (B<255?B<0?0:B:255)).toString(16).slice(1);
+    }
+
+    function hexToRgba(hex, alpha) {
+      let clean = (hex || '#006633').replace('#', '').trim();
+      if (clean.length === 3) {
+        clean = clean.split('').map(ch => ch + ch).join('');
+      }
+      const num = parseInt(clean, 16);
+      if (isNaN(num)) return `rgba(0, 102, 51, ${alpha})`;
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function updateDashboardUI(club) {
+      const pColor = club.primaryColor || '#006633';
+      const sColor = club.secondaryColor || '#ffffff';
+      const pColorDarker = adjustColorBrightness(pColor, -30);
+
+      document.getElementById('viewName').innerText = club.name || "Nome do Clube";
+      document.getElementById('viewFoundation').innerHTML = `
+        <span>Fundado em: ${club.foundation || '--'}</span>
+        ${club.isExtinct ? `<span class="status-extinct-tag">EXTINTO (${club.extinctYear || 'Ano N/I'})</span>` : ''}
+      `;
+
+      document.getElementById('viewBadge').src = club.badgeUrl || defaultBadgeSvg;
+
+      const previewCard = document.getElementById('previewCard');
+      previewCard.style.borderColor = pColor;
+
+      const previewHeader = document.getElementById('previewHeader');
+      previewHeader.style.background = `linear-gradient(135deg, ${pColor}, #121212)`;
+      previewHeader.style.color = sColor;
+
+      // Imagem de fundo levemente desfocada e integrada à paleta de cores da faixa
+      const bgPhotoEl = document.getElementById('viewBannerBgPhoto');
+      const tintEl = document.getElementById('viewBannerColorTint');
+      const washEl = document.getElementById('viewBannerPaletteWash');
+      const bgUrl = (club.bannerBgUrl || '').trim();
+      const posX = Number(club.bannerPosX !== undefined ? club.bannerPosX : 50);
+      const posY = Number(club.bannerPosY !== undefined ? club.bannerPosY : 50);
+      const scaleFactor = Number(club.bannerZoom !== undefined ? club.bannerZoom : 102) / 100;
+      const blurPx = Number(club.bannerBlur !== undefined ? club.bannerBlur : 0.9);
+
+      if (tintEl) {
+        tintEl.style.background = `linear-gradient(135deg, ${hexToRgba(pColor, 0.72)}, ${hexToRgba(pColorDarker, 0.65)})`;
+      }
+      if (washEl) {
+        washEl.style.background = `linear-gradient(90deg, ${hexToRgba(pColor, 0.36)}, ${hexToRgba(pColorDarker, 0.22)} 65%, ${hexToRgba(sColor, 0.08)} 100%)`;
+      }
+      if (bgPhotoEl) {
+        if (bgUrl) {
+          bgPhotoEl.style.backgroundImage = `url("${bgUrl.replace(/"/g, '%22')}")`;
+          bgPhotoEl.style.backgroundPosition = `${posX}% ${posY}%`;
+          bgPhotoEl.style.transform = `scale(${scaleFactor})`;
+          bgPhotoEl.style.filter = `blur(${blurPx}px) saturate(1.1) contrast(1.03)`;
+          bgPhotoEl.classList.add('visible');
+        } else {
+          bgPhotoEl.style.backgroundImage = '';
+          bgPhotoEl.classList.remove('visible');
+        }
+      }
+
+      const infoCards = document.querySelectorAll('.card-info-padrao:not(.card-score-highlight)');
+      infoCards.forEach(card => {
+        card.style.background = `linear-gradient(135deg, ${pColor}, ${pColorDarker})`;
+        card.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+        
+        const label = card.querySelector('.titulo-label');
+        const valor = card.querySelector('.valor-dado');
+        if (label) label.style.color = sColor;
+        if (valor) valor.style.color = sColor;
+      });
+
+      document.getElementById('viewScoreValue').innerText = `${club.score || '0'} pts`;
+
+      // Renderização da Barra de Competições em Disputa / Status com Quadrinhos de Upload
+      const compContainer = document.getElementById('viewCompetitions');
+      const extinctBox = document.getElementById('viewExtinctBox');
+      const sectionCompTitle = document.getElementById('sectionCompTitle');
+
+      if (club.isExtinct) {
+        sectionCompTitle.innerText = "⚠️ Status Oficial";
+        compContainer.style.display = 'none';
+        extinctBox.style.display = 'flex';
+        extinctBox.style.alignItems = 'center';
+        extinctBox.innerHTML = `
+          <div class="comp-badge" style="background-color: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5;">
+            <div class="comp-logo-upload-box ${club.extinctLogoUrl ? 'has-logo' : ''}" 
+                 title="Clique para adicionar logo ou ícone de status"
+                 onclick="triggerFileInput('fileExtinctDirect')">
+              ${club.extinctLogoUrl 
+                ? `<img src="${club.extinctLogoUrl}" alt="Status">` 
+                : `<span class="comp-logo-placeholder-icon">+</span>`}
+            </div>
+            <input type="file" id="fileExtinctDirect" accept="image/*" style="display:none" onchange="handleExtinctLogoUpload(event)">
+            <span>Extinto / Atividades encerradas ${club.extinctYear ? 'em ' + club.extinctYear : 'oficialmente'}</span>
+          </div>
+        `;
+      } else {
+        sectionCompTitle.innerText = "🏆 Competições em Disputa";
+        compContainer.style.display = 'flex';
+        extinctBox.style.display = 'none';
+        compContainer.innerHTML = '';
+
+        const normalizedComps = normalizeCompetitions(club.competitions);
+        const validComps = normalizedComps.map((c, idx) => ({ ...c, originalIndex: idx })).filter(c => c.name.trim());
+
+        if (validComps.length > 0) {
+          validComps.forEach(c => {
+            const badge = document.createElement('div');
+            badge.className = 'comp-badge';
+            badge.style.backgroundColor = pColor;
+            badge.style.color = sColor;
+
+            badge.innerHTML = `
+              <div class="comp-logo-upload-box ${c.logoUrl ? 'has-logo' : ''}" 
+                   title="Clique para fazer upload do logo de ${c.name}" 
+                   onclick="triggerFileInput('fileCompDirect_${c.originalIndex}')">
+                ${c.logoUrl 
+                  ? `<img src="${c.logoUrl}" alt="${c.name}">` 
+                  : `<span class="comp-logo-placeholder-icon">+</span>`}
+              </div>
+              <input type="file" id="fileCompDirect_${c.originalIndex}" accept="image/*" style="display:none" onchange="handleCompetitionLogoUpload(event, ${c.originalIndex})">
+              <span>${c.name}</span>
+            `;
+
+            compContainer.appendChild(badge);
+          });
+        } else {
+          compContainer.innerHTML = '<span style="font-size:12px; color:var(--text-muted);">Nenhuma competição informada.</span>';
+        }
+      }
+
+      document.getElementById('viewStadiumName').innerText = club.stadiumName || 'Estádio';
+      document.getElementById('viewStadiumCap').innerText = club.stadiumCap ? `Capacidade: ${club.stadiumCap}` : 'Capacidade: --';
+      document.getElementById('viewStadiumImg').src = club.stadiumUrl || defaultStadiumSvg;
+
+      document.getElementById('viewMascotName').innerText = club.mascotName || 'Mascote';
+      document.getElementById('viewMascotImg').src = club.mascotUrl || defaultMascotSvg;
+
+      document.getElementById('viewCityName').innerText = club.cityName || 'Município';
+      document.getElementById('viewCityFlagImg').src = club.cityFlagUrl || defaultFlagSvg;
+
+      document.getElementById('viewPresidentName').innerText = club.presidentName || 'Presidente';
+      document.getElementById('viewPresidentImg').src = club.presidentUrl || defaultPersonSvg;
+
+      document.getElementById('viewSponsorName').innerText = club.sponsorName || 'Material / Sponsor';
+      document.getElementById('viewSponsorImg').src = club.sponsorUrl || defaultSponsorSvg;
+
+      const titlesContainer = document.getElementById('viewTitles');
+      titlesContainer.innerHTML = '';
+      if (club.titles && club.titles.length > 0) {
+        club.titles.forEach(t => {
+          if (t.name && t.name.trim()) {
+            const item = document.createElement('div');
+            item.className = 'title-item';
+            item.innerHTML = `
+              <div class="title-left">
+                <img class="trophy-thumbnail" src="${t.trophyImg || defaultTrophySvg}" alt="Troféu">
+                <div class="title-details">
+                  <span class="title-name">${t.name}</span>
+                  ${t.year ? `<span class="title-subtext">Anos: ${t.year}</span>` : ''}
+                </div>
+              </div>
+              <span class="title-badge-years">${t.count ? t.count + 'x' : '🏆'}</span>
+            `;
+            titlesContainer.appendChild(item);
+          }
+        });
+      } else {
+        titlesContainer.innerHTML = '<span style="font-size:12px; color:var(--text-muted);">Nenhum título cadastrado.</span>';
+      }
+
+      const photosContainer = document.getElementById('viewHistoricalPhotos');
+      photosContainer.innerHTML = '';
+      if (club.historicalPhotos && club.historicalPhotos.length > 0) {
+        club.historicalPhotos.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'historical-photo-card';
+          card.innerHTML = `
+            <img src="${p.imgUrl || defaultTeamPhotoSvg}" alt="Foto Histórica">
+            ${p.caption ? `<div class="historical-photo-caption">${p.caption}</div>` : ''}
+          `;
+          photosContainer.appendChild(card);
+        });
+      } else {
+        photosContainer.innerHTML = '<span style="font-size:12px; color:var(--text-muted);">Nenhuma foto histórica cadastrada.</span>';
+      }
+
+      document.getElementById('viewHistory').innerText = club.history || "Histórico não informado.";
+    }
+  </script>
+</body>
+</html>
